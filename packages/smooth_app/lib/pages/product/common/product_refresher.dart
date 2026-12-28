@@ -20,6 +20,7 @@ import 'package:smooth_app/pages/user_management/login_page.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/query/search_products_manager.dart';
 import 'package:smooth_app/services/smooth_services.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
 
 /// Refreshes a product on the BE then on the local database.
 class ProductRefresher {
@@ -186,7 +187,9 @@ class ProductRefresher {
     try {
       final List<String> unwantedIngredients =
           (await UserPreferences.getUserPreferences())
-              .getUnwantedIngredientTags();
+              .getUnwantedIngredientTagsForProject(
+                PreferencesPageProjects.fromProductType(productType)!,
+              );
 
       final OpenFoodFactsLanguage language = ProductQuery.getLanguage();
       final ProductResultV3 result = await OpenFoodAPIClient.getProductV3(
@@ -245,7 +248,9 @@ class ProductRefresher {
 
       final List<String> unwantedIngredients =
           (await UserPreferences.getUserPreferences())
-              .getUnwantedIngredientTags();
+              .getUnwantedIngredientTagsForProject(
+                PreferencesPageProjects.fromProductType(productType)!,
+              );
 
       final SearchResult searchResult =
           await SearchProductsManager.searchProducts(
