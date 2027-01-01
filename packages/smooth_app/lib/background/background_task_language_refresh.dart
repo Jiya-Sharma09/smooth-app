@@ -7,6 +7,7 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/query/search_products_manager.dart';
 
@@ -129,7 +130,9 @@ class BackgroundTaskLanguageRefresh extends BackgroundTask {
 
     final List<String> unwantedIngredients =
         (await UserPreferences.getUserPreferences())
-            .getUnwantedIngredientTags();
+            .getUnwantedIngredientTagsForProject(
+              PreferencesPageProjects.fromProductType(productType)!,
+            );
 
     final SearchResult searchResult =
         await SearchProductsManager.searchProducts(
