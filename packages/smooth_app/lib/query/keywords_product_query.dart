@@ -46,7 +46,12 @@ class KeywordsProductQuery extends PagedSearchProductQuery {
   @override
   PagedProductQuery? getWorldQuery() => world
       ? null
-      : KeywordsProductQuery(keywords, productType: productType, world: true);
+      : KeywordsProductQuery(
+          keywords,
+          productType: productType,
+          world: true,
+          unwantedIngredients: unwantedIngredients,
+        );
 
   @override
   bool hasDifferentCountryWorldData() => true;
