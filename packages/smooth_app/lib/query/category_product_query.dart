@@ -55,6 +55,7 @@ class CategoryProductQuery extends PagedSearchProductQuery {
           categoryTag,
           world: true,
           productType: productType,
+          unwantedIngredients: unwantedIngredients,
         );
 
   @override
