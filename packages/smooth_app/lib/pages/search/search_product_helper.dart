@@ -15,6 +15,8 @@ import 'package:smooth_app/pages/product/common/product_query_page_helper.dart';
 import 'package:smooth_app/pages/product/common/search_helper.dart';
 import 'package:smooth_app/pages/search/product_type_search_selector.dart';
 import 'package:smooth_app/query/keywords_product_query.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
 
 /// Search helper dedicated to product search.
 class SearchProductHelper extends SearchHelper {
@@ -108,9 +110,19 @@ class SearchProductHelper extends SearchHelper {
     BuildContext context,
     LocalDatabase localDatabase,
   ) async {
+
+        // 1. Get the current ProductType (already used later in your function!)
+    final ProductType productType = 
+        UserPreferences.getUserPreferencesSync().latestProductType;
+
+    // 2. Translate it to PreferencesPageProjects
+    final PreferencesPageProjects project = 
+        PreferencesPageProjects.fromProductType(productType)!;
+
+    // 3. Get the unwanted ingredients for that specific project
     final List<String> unwantedIngredients =
         (await UserPreferences.getUserPreferences())
-            .getUnwantedIngredientTags();
+            .getUnwantedIngredientTagsForProject(project);
 
     if (!context.mounted) {
       return;

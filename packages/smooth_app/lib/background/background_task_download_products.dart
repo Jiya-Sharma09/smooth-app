@@ -9,6 +9,7 @@ import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_work_barcode.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/query/search_products_manager.dart';
 
@@ -121,9 +122,11 @@ class BackgroundTaskDownloadProducts extends BackgroundTaskProgressing {
       fields.remove(ProductField.KNOWLEDGE_PANELS);
     }
 
-    final List<String> unwantedIngredients =
+        final List<String> unwantedIngredients =
         (await UserPreferences.getUserPreferences())
-            .getUnwantedIngredientTags();
+            .getUnwantedIngredientTagsForProject(
+              PreferencesPageProjects.fromProductType(productType)!,
+            );
 
     final OpenFoodFactsLanguage language = ProductQuery.getLanguage();
     final SearchResult searchResult =
