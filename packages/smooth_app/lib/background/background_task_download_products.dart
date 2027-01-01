@@ -122,7 +122,7 @@ class BackgroundTaskDownloadProducts extends BackgroundTaskProgressing {
       fields.remove(ProductField.KNOWLEDGE_PANELS);
     }
 
-        final List<String> unwantedIngredients =
+    final List<String> unwantedIngredients =
         (await UserPreferences.getUserPreferences())
             .getUnwantedIngredientTagsForProject(
               PreferencesPageProjects.fromProductType(productType)!,
